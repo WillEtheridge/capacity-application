@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "William Etheridge's Application for Capacity",
+  title: "Will Etheridge's Application for Capacity",
   description: "A portfolio of my work.",
 };
 
