@@ -134,8 +134,8 @@ export default function ProjectsAboutToggle() {
         </div>
       </div>
 
-      {/* Keyboard navigation hint */}
-      <div className="fixed bottom-8 left-8 z-40">
+      {/* Keyboard navigation hint - hidden on mobile and tablet */}
+      <div className="fixed bottom-8 left-8 z-40 hidden lg:block">
         <div className="glass-morphism-subtle p-3 rounded-lg">
           <p className="text-xs text-slate-600 font-medium">
             Use ← → arrow keys to navigate
