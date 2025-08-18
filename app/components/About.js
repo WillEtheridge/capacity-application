@@ -83,6 +83,7 @@ export default function About() {
               <div className="space-y-6 lg:space-y-8">
                 <div className="space-y-4 sm:space-y-6">
                   {/* Why I'd love this role*/}
+                  <h3 className="text-2xl font-bold text-slate-800 mb-4">Why I'd love this role</h3>
                   <p className="text-slate-700 text-lg sm:text-xl leading-relaxed font-light">
                     I’m excited about this role because building apps is what I
                     love most. It’s the kind of work that feels like play to me.
@@ -99,6 +100,7 @@ export default function About() {
                     AI-powered development.
                   </p>
                   {/* My background*/}
+                  <h3 className="text-2xl font-bold text-slate-800 mb-4 mt-8">My background</h3>
                   <p className="text-slate-700 text-lg sm:text-xl leading-relaxed font-light">
                     I began my career far from tech, graduating from London’s
                     Royal Academy of Music before spending my 20s in sales and

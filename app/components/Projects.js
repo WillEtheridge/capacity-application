@@ -7,7 +7,7 @@ const projects = [
   {
     name: "Sophie's Poems",
     about:
-      "A present for my girlfriend's recent birthday. She told me she wished there was an app which just showed her a random poem every day and allowed her to save her favourite poems, so I built it for her!",
+      "A present for my girlfriend's recent birthday. She told me she wished there was an app which just showed her a random poem every day and allowed her to save her favourite poems, so I built it for her! To test the app, use the username: capacity and pw: willWouldBeAGreatHire",
     link: "https://sophies-poems-alpha.vercel.app/",
     githubLink: "https://github.com/WillEtheridge/sophies-poems",
     images: ["/sp1.png", "/sp5.png", "/sp3.png", "/sp4.png"],
