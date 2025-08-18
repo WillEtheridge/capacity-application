@@ -68,7 +68,7 @@ export default function Projects() {
           {/* Hidden Easter Egg 2 - In the accent line */}
           {!isEggFound && (
             <div
-              className="absolute -right-16 -top-3 w-10 h-12 opacity-60 hover:opacity-100 transition-opacity duration-500 cursor-pointer group"
+              className="absolute -right-16 -top-3 w-12 h-14 opacity-80 hover:opacity-100 transition-opacity duration-500 cursor-pointer group"
               onClick={() => findEgg(2)}
             >
               <img

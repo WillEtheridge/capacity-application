@@ -14,7 +14,7 @@ export default function Header() {
         {/* Hidden Easter Egg 1 - Top right corner */}
         {!isEggFound && (
           <div
-            className="absolute top-4 right-4 w-12 h-14 opacity-70 hover:opacity-100 transition-opacity duration-500 cursor-pointer group"
+            className="absolute top-4 right-4 w-14 h-16 opacity-85 hover:opacity-100 transition-opacity duration-500 cursor-pointer group"
             onClick={() => findEgg(1)}
           >
             <img

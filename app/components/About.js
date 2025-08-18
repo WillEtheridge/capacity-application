@@ -26,7 +26,7 @@ export default function About() {
                   {/* Easter Egg 3 - Next to Interactive Vibe Mode text (Mobile) */}
                   {!isEggFound && (
                     <div
-                      className="absolute -right-12 top-1/2 transform -translate-y-1/2 w-8 h-10 opacity-55 hover:opacity-100 transition-opacity duration-500 cursor-pointer group"
+                      className="absolute -right-12 top-1/2 transform -translate-y-1/2 w-10 h-12 opacity-80 hover:opacity-100 transition-opacity duration-500 cursor-pointer group"
                       onClick={() => findEgg(3)}
                     >
                       <img
@@ -57,7 +57,7 @@ export default function About() {
                     {/* Easter Egg 3 - Next to Interactive Vibe Mode text (Desktop) */}
                     {!isEggFound && (
                       <div
-                        className="absolute -right-12 top-1/2 transform -translate-y-1/2 w-10 h-12 opacity-55 hover:opacity-100 transition-opacity duration-500 cursor-pointer group"
+                        className="absolute -right-12 top-1/2 transform -translate-y-1/2 w-12 h-14 opacity-80 hover:opacity-100 transition-opacity duration-500 cursor-pointer group"
                         onClick={() => findEgg(3)}
                       >
                         <img
