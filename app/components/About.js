@@ -83,7 +83,9 @@ export default function About() {
               <div className="space-y-6 lg:space-y-8">
                 <div className="space-y-4 sm:space-y-6">
                   {/* Why I'd love this role*/}
-                  <h3 className="text-2xl font-bold text-slate-800 mb-4">Why I'd love this role</h3>
+                  <h3 className="text-2xl font-bold text-slate-800 mb-4">
+                    Why I'd love this role
+                  </h3>
                   <p className="text-slate-700 text-lg sm:text-xl leading-relaxed font-light">
                     I’m excited about this role because building apps is what I
                     love most. It’s the kind of work that feels like play to me.
@@ -100,7 +102,9 @@ export default function About() {
                     AI-powered development.
                   </p>
                   {/* My background*/}
-                  <h3 className="text-2xl font-bold text-slate-800 mb-4 mt-8">My background</h3>
+                  <h3 className="text-2xl font-bold text-slate-800 mb-4 mt-8">
+                    My background
+                  </h3>
                   <p className="text-slate-700 text-lg sm:text-xl leading-relaxed font-light">
                     I began my career far from tech, graduating from London’s
                     Royal Academy of Music before spending my 20s in sales and
@@ -108,15 +112,16 @@ export default function About() {
                     Thread. This was an NFT-backed clothing brand where each
                     item carried a token with sourcing details and a creation
                     video. That experience pushed me to learn to code through
-                    Codecademy and led to my first professional project:
-                    building a product info app for a UK furniture startup.
+                    Codecademy and led to my first pro dev gig building a
+                    product info app for a UK furniture startup.
                   </p>
                   <p className="text-slate-700 text-lg sm:text-xl leading-relaxed font-light">
                     Early AI tools were key to making it possible, and they
-                    sparked my passion for building. I'm curious, creative,
-                    adaptable, and a clear communicator. I believe my
-                    non-technical background and self-taught path will allow me
-                    to bridge the gap between your engineers and end users.
+                    kindled my passion for building. I'm curious, creative,
+                    adaptable, and a clear communicator across different
+                    mediums. I believe my non-technical background and
+                    self-taught path will allow me to bridge the gap between
+                    your engineers and end users.
                   </p>
                 </div>
               </div>

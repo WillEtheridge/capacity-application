@@ -4,8 +4,10 @@ import { useState, useEffect } from "react";
 
 export default function VibeSelector() {
   const [currentVibe, setCurrentVibe] = useState(1);
+  const [nextVibe, setNextVibe] = useState(1);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [glitchEffect, setGlitchEffect] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(true);
 
   const vibeData = [
     { level: 1, name: "Natural", description: "Pure organic vibes" },
@@ -67,19 +69,27 @@ export default function VibeSelector() {
 
     setIsTransitioning(true);
     setGlitchEffect(true);
+    setNextVibe(newVibe);
+    setImageLoaded(false);
 
-    // Quick glitch effect
-    setTimeout(() => setGlitchEffect(false), 100);
+    // Extended glitch effect for more drama
+    setTimeout(() => setGlitchEffect(false), 500);
 
-    // Change vibe after glitch
-    setTimeout(() => {
-      setCurrentVibe(newVibe);
-    }, 50);
+    // Preload the new image
+    const img = new Image();
+    img.onload = () => {
+      setImageLoaded(true);
+      // Change vibe once image is loaded, with longer delay for drama
+      setTimeout(() => {
+        setCurrentVibe(newVibe);
+      }, 400);
+    };
+    img.src = `/vibes${newVibe}.png`;
 
-    // End transition
+    // End transition after much longer duration for epic effect
     setTimeout(() => {
       setIsTransitioning(false);
-    }, 400);
+    }, 2000);
   };
 
   const increaseVibe = () => {
@@ -103,22 +113,43 @@ export default function VibeSelector() {
           <div className="w-full h-full rounded-xl bg-black/20 backdrop-blur-sm">
             {/* Image */}
             <div
-              className={`relative w-full h-full rounded-xl overflow-hidden transition-all duration-300 ease-out ${
-                glitchEffect ? "animate-pulse" : ""
+              className={`relative w-full h-full rounded-xl overflow-hidden transition-all duration-1500 ease-out ${
+                glitchEffect ? "animate-pulse scale-105" : ""
               }`}
               style={getVibeStyle()}
             >
+              {/* Current Image */}
               <img
                 src={`/vibes${currentVibe}.png`}
                 alt={`Vibe level ${currentVibe}`}
-                className={`w-full h-full object-cover transition-all duration-300 ${
-                  isTransitioning ? "scale-110 blur-sm" : "scale-100 blur-0"
+                className={`absolute inset-0 w-full h-full object-cover transition-all duration-1500 ease-in-out ${
+                  isTransitioning && !imageLoaded ? "opacity-0 scale-110 blur-lg" : "opacity-100 scale-100 blur-0"
                 }`}
               />
 
-              {/* Glitch overlay */}
+              {/* Next Image (for smoother transitions) */}
+              {isTransitioning && nextVibe !== currentVibe && (
+                <img
+                  src={`/vibes${nextVibe}.png`}
+                  alt={`Vibe level ${nextVibe}`}
+                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-1500 ease-in-out ${
+                    imageLoaded ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-90 blur-lg"
+                  }`}
+                />
+              )}
+
+              {/* Enhanced Glitch overlays */}
               {glitchEffect && (
-                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/30 to-pink-500/30 animate-ping"></div>
+                <>
+                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/40 to-pink-500/40 animate-ping"></div>
+                  <div className="absolute inset-0 bg-gradient-to-l from-purple-500/30 to-yellow-500/30 animate-pulse"></div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-green-500/20 to-red-500/20 animate-bounce"></div>
+                </>
+              )}
+
+              {/* Vertical shimmer effect */}
+              {isTransitioning && (
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/90 to-transparent animate-pulse"></div>
               )}
             </div>
           </div>
