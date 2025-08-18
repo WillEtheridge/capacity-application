@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
 import VibeSelector from "./VibeSelector";
-import { useEasterEgg } from './EasterEggProvider';
+import { useEasterEgg } from "./EasterEggProvider";
 
 export default function About() {
   const { foundEggs, findEgg } = useEasterEgg();
@@ -25,11 +25,15 @@ export default function About() {
                   Interactive Vibe Mode
                   {/* Easter Egg 3 - Next to Interactive Vibe Mode text (Mobile) */}
                   {!isEggFound && (
-                    <div 
+                    <div
                       className="absolute -right-12 top-1/2 transform -translate-y-1/2 w-8 h-10 opacity-55 hover:opacity-100 transition-opacity duration-500 cursor-pointer group"
                       onClick={() => findEgg(3)}
                     >
-                      <img src="/ee3.png" alt="🥚" className="w-full h-full object-contain group-hover:animate-pulse" />
+                      <img
+                        src="/ee3.png"
+                        alt="🥚"
+                        className="w-full h-full object-contain group-hover:animate-pulse"
+                      />
                       <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-black/80 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
                         Click to collect! 🎉
                       </div>
@@ -52,11 +56,15 @@ export default function About() {
                     Interactive Vibe Mode
                     {/* Easter Egg 3 - Next to Interactive Vibe Mode text (Desktop) */}
                     {!isEggFound && (
-                      <div 
+                      <div
                         className="absolute -right-12 top-1/2 transform -translate-y-1/2 w-10 h-12 opacity-55 hover:opacity-100 transition-opacity duration-500 cursor-pointer group"
                         onClick={() => findEgg(3)}
                       >
-                        <img src="/ee3.png" alt="🥚" className="w-full h-full object-contain group-hover:animate-pulse" />
+                        <img
+                          src="/ee3.png"
+                          alt="🥚"
+                          className="w-full h-full object-contain group-hover:animate-pulse"
+                        />
                         <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-black/80 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
                           Click to collect! 🎉
                         </div>
@@ -74,118 +82,40 @@ export default function About() {
               {/* Right Column - Text and Info Cards */}
               <div className="space-y-6 lg:space-y-8">
                 <div className="space-y-4 sm:space-y-6">
+                  {/* Why I'd love this role*/}
                   <p className="text-slate-700 text-lg sm:text-xl leading-relaxed font-light">
-                    I'm a passionate full-stack developer who loves building
-                    products that solve real problems. From helping my
-                    girlfriend discover new poems to automating support
-                    workflows for businesses, I thrive on turning ideas into
-                    working solutions.
+                    I’m excited about this role because building apps is what I
+                    love most. It’s the kind of work that feels like play to me.
+                    I enjoy taking an idea from an initial concept through to an
+                    end product. AI tools have been crucial in allowing me to
+                    launch products and have massively increased my productivity
+                    as a self-taught dev.
                   </p>
                   <p className="text-slate-700 text-lg sm:text-xl leading-relaxed font-light">
-                    With experience across web development, mobile apps, and
-                    AI-powered tools, I bring both technical expertise and
-                    product thinking to every project I work on.
+                    Working at Capacity would allow me to combine my passion for
+                    building and experimenting with a chance at making a real
+                    impact. I’d love to learn from experienced builders while
+                    contributing to a product that’s at the forefront of
+                    AI-powered development.
                   </p>
-                </div>
-
-                <div className="flex flex-wrap justify-center lg:justify-start gap-3 pt-4">
-                  {[
-                    "React",
-                    "Next.js",
-                    "Node.js",
-                    "Python",
-                    "TypeScript",
-                    "AI/ML",
-                    "Product Strategy",
-                  ].map((skill, index) => (
-                    <span
-                      key={skill}
-                      className="glass-morphism-subtle px-4 py-2 text-slate-700 font-medium text-sm rounded-full transition-all duration-300 hover:scale-105"
-                      style={{ animationDelay: `${index * 0.1}s` }}
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="grid gap-6 mt-8">
-                  <div className="glass-morphism-subtle p-6 group hover:scale-105 transition-all duration-300">
-                    <div className="flex items-center mb-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mr-3 shrink-0">
-                        <svg
-                          className="w-5 h-5 text-white"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                          />
-                        </svg>
-                      </div>
-                      <h3 className="text-slate-800 font-bold text-lg">
-                        Technologies
-                      </h3>
-                    </div>
-                    <p className="text-slate-600 leading-relaxed">
-                      Full-stack web & mobile development with modern frameworks
-                    </p>
-                  </div>
-
-                  <div className="glass-morphism-subtle p-6 group hover:scale-105 transition-all duration-300">
-                    <div className="flex items-center mb-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center mr-3 shrink-0">
-                        <svg
-                          className="w-5 h-5 text-white"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M13 10V3L4 14h7v7l9-11h-7z"
-                          />
-                        </svg>
-                      </div>
-                      <h3 className="text-slate-800 font-bold text-lg">
-                        Focus Areas
-                      </h3>
-                    </div>
-                    <p className="text-slate-600 leading-relaxed">
-                      Product building, user experience, and AI integration
-                    </p>
-                  </div>
-
-                  <div className="glass-morphism-subtle p-6 group hover:scale-105 transition-all duration-300">
-                    <div className="flex items-center mb-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mr-3 shrink-0">
-                        <svg
-                          className="w-5 h-5 text-white"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
-                          />
-                        </svg>
-                      </div>
-                      <h3 className="text-slate-800 font-bold text-lg">
-                        Mission
-                      </h3>
-                    </div>
-                    <p className="text-slate-600 leading-relaxed">
-                      Creating meaningful solutions that improve people's lives
-                    </p>
-                  </div>
+                  {/* My background*/}
+                  <p className="text-slate-700 text-lg sm:text-xl leading-relaxed font-light">
+                    I began my career far from tech, graduating from London’s
+                    Royal Academy of Music before spending my 20s in sales and
+                    marketing. During COVID, I built my first project, Origin
+                    Thread. This was an NFT-backed clothing brand where each
+                    item carried a token with sourcing details and a creation
+                    video. That experience pushed me to learn to code through
+                    Codecademy and led to my first professional project:
+                    building a product info app for a UK furniture startup.
+                  </p>
+                  <p className="text-slate-700 text-lg sm:text-xl leading-relaxed font-light">
+                    Early AI tools were key to making it possible, and they
+                    sparked my passion for building. I'm curious, creative,
+                    adaptable, and a clear communicator. I believe my
+                    non-technical background and self-taught path will allow me
+                    to bridge the gap between your engineers and end users.
+                  </p>
                 </div>
               </div>
             </div>

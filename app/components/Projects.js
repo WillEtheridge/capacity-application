@@ -1,14 +1,16 @@
-'use client';
+"use client";
 
-import { useEasterEgg } from './EasterEggProvider';
+import { useEasterEgg } from "./EasterEggProvider";
+import ImageCarousel from "./ImageCarousel";
 
 const projects = [
   {
-    name: "Sophies-Poems",
+    name: "Sophie's Poems",
     about:
-      "A present for my girlfriend on her birthday. She told me she wished there was an app which just showed her a random poem every day and allowed her to save her favourite poems, so I built it for her!",
+      "A present for my girlfriend's recent birthday. She told me she wished there was an app which just showed her a random poem every day and allowed her to save her favourite poems, so I built it for her!",
     link: "https://sophies-poems-alpha.vercel.app/",
-    githubLink: "https://github.com/williametheridge/sophies-poems",
+    githubLink: "https://github.com/WillEtheridge/sophies-poems",
+    images: ["/sp1.png", "/sp5.png", "/sp3.png", "/sp4.png"],
   },
   {
     name: "SupportReply",
@@ -16,6 +18,7 @@ const projects = [
       "A tool built for Shopify stores which helps them automatically respond to repetitive support DMs by integrating with their store data",
     link: "www.trySupportReply.com",
     githubLink: null,
+    images: ["/sr1.png", "/sr2.png", "/sr3.png", "/sr4.png"],
   },
   {
     name: "NomadPlan",
@@ -23,25 +26,31 @@ const projects = [
       "A tool to help people escape a boring life and become digital nomads!",
     link: "www.theNomadPlan.com",
     githubLink: null,
-  },
-  {
-    name: "Fliq",
-    about: "A mobile app to replace mindless scrolling with microlearning",
-    link: "https://www.fl-iq.com/",
-    githubLink: null,
-  },
-  {
-    name: "Mealll",
-    about:
-      "Stop eating the same boring meals and discover new recipes based on your favourite ingredients or what you have available with Mealll",
-    link: "www.mealll.com",
-    githubLink: null,
+    images: ["/np1.png", "/np2.png", "/np3.png", "/np4.png", "/np5.png"],
   },
   {
     name: "PostSpin",
     about: "Automate the creation of social media reels with PostSpin",
     link: "www.postspin.ai",
     githubLink: null,
+    images: ["/ps1.png", "/ps2.png", "/ps3.png"],
+  },
+
+  {
+    name: "Fliq",
+    about:
+      "A mobile app built with React Native to replace mindless scrolling with microlearning. NB - This project is currently dormant as I forgot to pay my MongoDB bill!",
+    link: "https://www.fl-iq.com/",
+    githubLink: null,
+    images: ["/fl1.png", "/fl2.jpeg", "/fl3.jpeg"],
+  },
+  {
+    name: "Mealll",
+    about:
+      "Stop eating the same boring meals and discover new recipes based on your favourite ingredients or what you have available with Mealll. Please note this project is also dormant",
+    link: "www.mealll.com",
+    githubLink: null,
+    images: ["/m1.png", "/m2.png"],
   },
 ];
 
@@ -58,11 +67,15 @@ export default function Projects() {
         <div className="w-16 h-1 bg-gradient-to-r from-orange-400 to-cyan-500 mx-auto mb-6 rounded-full relative">
           {/* Hidden Easter Egg 2 - In the accent line */}
           {!isEggFound && (
-            <div 
+            <div
               className="absolute -right-16 -top-3 w-10 h-12 opacity-60 hover:opacity-100 transition-opacity duration-500 cursor-pointer group"
               onClick={() => findEgg(2)}
             >
-              <img src="/ee2.png" alt="🥚" className="w-full h-full object-contain group-hover:animate-spin" />
+              <img
+                src="/ee2.png"
+                alt="🥚"
+                className="w-full h-full object-contain group-hover:animate-spin"
+              />
               <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-black/80 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
                 Click to collect! 🎉
               </div>
@@ -70,14 +83,14 @@ export default function Projects() {
           )}
         </div>
         <p className="text-slate-600 text-xl max-w-3xl mx-auto font-light leading-relaxed">
-          A curated collection of applications and tools I've built{" "}
+          A collection of applications and tools I've built
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {projects.map((project, index) => (
           <div
             key={project.name}
-            className="glass-morphism-subtle p-8 card-hover h-full flex flex-col group relative overflow-hidden"
+            className="glass-morphism-subtle p-4 lg:p-8 card-hover h-full flex flex-col group relative overflow-hidden"
             style={{ animationDelay: `${index * 0.1}s` }}
           >
             <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
@@ -85,6 +98,7 @@ export default function Projects() {
               <h3 className="text-2xl font-bold text-slate-800 mb-4 group-hover:text-slate-900 transition-colors duration-300">
                 {project.name}
               </h3>
+              <ImageCarousel images={project.images} className="mb-4" />
               <p className="text-slate-700 text-base mb-6 leading-relaxed font-light flex-grow">
                 {project.about}
               </p>
